@@ -1,0 +1,2687 @@
+{
+ "jogo": "Munchkin (base, português)",
+ "total_cartas": 168,
+ "cartas": [
+  {
+   "id": "advogados",
+   "nome": "Advogados",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 6,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Não atacam Ladrões. Um Ladrão pode trocar 2 Tesouros por 2 novos, comprados fechados.",
+   "coisa_ruim": "Cada jogador, a partir da sua esquerda, pega uma carta da sua mão. O resto é descartado.",
+   "copias": 1,
+   "imagens": [
+    "b164"
+   ],
+   "aviso_para": {
+    "Ladrão": "não é atacado e pode trocar 2 Tesouros por 2 novos"
+   },
+   "perde": [
+    {
+     "mao": "Cada jogador, a partir da sua esquerda, pega uma carta da sua mão. O resto da mão é descartado."
+    }
+   ],
+   "saida": {
+    "nome": "Os Advogados não atacam {quem}",
+    "quem": [
+     "Ladrão"
+    ],
+    "tesouros": "nenhum",
+    "nota": "Se quiser, descarte 2 Tesouros e compre 2 novos, sem mostrar."
+   }
+  },
+  {
+   "id": "carrapatos",
+   "nome": "Carrapatos",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 1,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Não dá para Fugir.",
+   "coisa_ruim": "Perde a armadura e todos os itens usados abaixo da cintura.",
+   "copias": 1,
+   "imagens": [
+    "b160"
+   ],
+   "fuga": "nunca",
+   "perde": [
+    {
+     "usando": [
+      "armadura",
+      "calcado"
+     ],
+     "cartas": [
+      "b125",
+      "b129",
+      "b153",
+      "m074"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "horror-aterrorizante-indescritivelmente-indescritivel",
+   "nome": "Horror Aterrorizante Indescritivelmente Indescritível",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 14,
+   "tesouros": 4,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Guerreiro": 4
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+4 contra Guerreiros.",
+   "coisa_ruim": "Morte, exceto para Magos: o Mago só descarta a carta de Mago.",
+   "copias": 1,
+   "imagens": [
+    "b161"
+   ],
+   "perde": [
+    {
+     "morte": true,
+     "exceto": "Mago"
+    }
+   ]
+  },
+  {
+   "id": "balrog",
+   "nome": "Balrog",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 18,
+   "tesouros": 5,
+   "niveis_ganhos": 2,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": 4,
+   "efeito": "Ignora personagens de nível 4 ou menos.",
+   "coisa_ruim": "Morte.",
+   "copias": 1,
+   "imagens": [
+    "b159"
+   ],
+   "perde": [
+    {
+     "morte": true
+    }
+   ]
+  },
+  {
+   "id": "tibio-e-peronio-cirurgia-ortopedica",
+   "nome": "Tíbio e Perônio Cirurgia Ortopédica",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 16,
+   "tesouros": 4,
+   "niveis_ganhos": 2,
+   "morto_vivo": true,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": 3,
+   "efeito": "Ignora nível 3 ou menos. Os demais perdem 2 níveis mesmo se escaparem.",
+   "coisa_ruim": "Volta ao nível 1.",
+   "copias": 1,
+   "imagens": [
+    "b008"
+   ],
+   "perde": [
+    {
+     "nivel": "1"
+    }
+   ],
+   "custo_fuga": 2
+  },
+  {
+   "id": "galinha-anabolizada",
+   "nome": "Galinha Anabolizada",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 2,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+1 nível extra se for derrotada com fogo ou chamas.",
+   "coisa_ruim": "Perde 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b001"
+   ],
+   "perde": [
+    {
+     "niveis": 1
+    }
+   ]
+  },
+  {
+   "id": "demonia-linguaruda",
+   "nome": "Demônia Linguaruda",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 12,
+   "tesouros": 3,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Clérigo": 4
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+4 contra Clérigos. Descarte um item à sua escolha antes do combate.",
+   "coisa_ruim": "Perde 2 níveis (Elfos perdem 3).",
+   "copias": 1,
+   "imagens": [
+    "b003"
+   ],
+   "perde": [
+    {
+     "niveis": 2,
+     "por": {
+      "Elfo": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "gosma-grudenta",
+   "nome": "Gosma Grudenta",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 1,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Elfo": 4
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+4 contra Elfos.",
+   "coisa_ruim": "Perde os calçados em uso. Sem calçados, perde 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b005"
+   ],
+   "perde": [
+    {
+     "usando": [
+      "calcado"
+     ],
+     "senao": 1
+    }
+   ]
+  },
+  {
+   "id": "hipopogrifo",
+   "nome": "Hipopógrifo",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 16,
+   "tesouros": 4,
+   "niveis_ganhos": 2,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": 3,
+   "efeito": "Ignora personagens de nível 3 ou menos.",
+   "coisa_ruim": "A partir da sua direita, cada jogador pega um Tesouro seu da mesa ou uma carta da sua mão, sem olhar.",
+   "copias": 1,
+   "imagens": [
+    "b009"
+   ],
+   "perde": [
+    {
+     "de": "itens",
+     "mao": "A partir da sua direita, cada jogador pega um Tesouro da mesa ou uma carta da mão. Marque o que saiu da mesa."
+    }
+   ]
+  },
+  {
+   "id": "harpias",
+   "nome": "Harpias",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 4,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Mago": 5
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+5 contra Magos.",
+   "coisa_ruim": "Perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b012"
+   ],
+   "perde": [
+    {
+     "niveis": 2
+    }
+   ]
+  },
+  {
+   "id": "dragao-de-plutonio",
+   "nome": "Dragão de Plutônio",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 20,
+   "tesouros": 5,
+   "niveis_ganhos": 2,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": 5,
+   "efeito": "Ignora personagens de nível 5 ou menos.",
+   "coisa_ruim": "Morte.",
+   "copias": 1,
+   "imagens": [
+    "b014"
+   ],
+   "perde": [
+    {
+     "morte": true
+    }
+   ]
+  },
+  {
+   "id": "noivampiras",
+   "nome": "Noivampiras",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 8,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Lute só com o seu nível: itens e bônus não contam.",
+   "coisa_ruim": "Seu nível cai para o menor nível entre os jogadores.",
+   "copias": 1,
+   "imagens": [
+    "b011"
+   ],
+   "so_nivel": true,
+   "perde": [
+    {
+     "nivel": "menor"
+    }
+   ]
+  },
+  {
+   "id": "duende-leproso",
+   "nome": "Duende Leproso",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 4,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Elfo": 5
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+5 contra Elfos.",
+   "coisa_ruim": "Perde 2 itens, escolhidos pelos jogadores ao seu lado.",
+   "copias": 1,
+   "imagens": [
+    "b013"
+   ],
+   "perde": [
+    {
+     "escolhe": 2,
+     "de": "itens",
+     "mao": "Quem escolhe são os jogadores ao seu lado, um item cada."
+    }
+   ]
+  },
+  {
+   "id": "pe-grande",
+   "nome": "Pé Grande",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 12,
+   "tesouros": 3,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Anão": 3,
+    "Halfling": 3
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+3 contra Anões e Halflings.",
+   "coisa_ruim": "Perde o que estiver usando na cabeça.",
+   "copias": 1,
+   "imagens": [
+    "b015"
+   ],
+   "perde": [
+    {
+     "usando": [
+      "cabeca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cavalo-zumbi",
+   "nome": "Cavalo Zumbi",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 4,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": true,
+   "bonus_contra": {
+    "Anão": 5
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+5 contra Anões.",
+   "coisa_ruim": "Perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b017"
+   ],
+   "perde": [
+    {
+     "niveis": 2
+    }
+   ]
+  },
+  {
+   "id": "manticornitorrinco",
+   "nome": "Manticornitorrinco",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 6,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Mago": 6
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+6 contra Magos.",
+   "coisa_ruim": "Descarta a mão inteira ou perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b019"
+   ],
+   "perde": [
+    {
+     "nome": "Descartar a mão inteira",
+     "mao": "Descarte a mão inteira."
+    },
+    {
+     "nome": "Perder 2 níveis",
+     "niveis": 2
+    }
+   ]
+  },
+  {
+   "id": "goblin-aleijado",
+   "nome": "Goblin Aleijado",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 1,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 1,
+   "ignora_ate_nivel": null,
+   "efeito": "+1 para Fugir.",
+   "coisa_ruim": "Perde 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b028"
+   ],
+   "perde": [
+    {
+     "niveis": 1
+    }
+   ]
+  },
+  {
+   "id": "gorfomon",
+   "nome": "Gorfomón",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 6,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+1 nível extra se for derrotado sem ajuda e sem bônus.",
+   "coisa_ruim": "Descarta a mão inteira.",
+   "copias": 1,
+   "imagens": [
+    "b030"
+   ],
+   "perde": [
+    {
+     "mao": "Descarte a mão inteira."
+    }
+   ]
+  },
+  {
+   "id": "ras-voadoras",
+   "nome": "Rãs Voadoras",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 2,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": -1,
+   "ignora_ate_nivel": null,
+   "efeito": "-1 para Fugir.",
+   "coisa_ruim": "Perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b021"
+   ],
+   "perde": [
+    {
+     "niveis": 2
+    }
+   ]
+  },
+  {
+   "id": "lesmas-velozes",
+   "nome": "Lesmas Velozes",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 4,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": -2,
+   "ignora_ate_nivel": null,
+   "efeito": "-2 para Fugir.",
+   "coisa_ruim": "Role um dado e perca essa quantidade de itens ou cartas da mão, à sua escolha.",
+   "copias": 1,
+   "imagens": [
+    "b032"
+   ],
+   "perde": [
+    {
+     "dado": "itens",
+     "de": "itens"
+    }
+   ]
+  },
+  {
+   "id": "polvozilla",
+   "nome": "Polvozilla",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 18,
+   "tesouros": 4,
+   "niveis_ganhos": 2,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Elfo": 4
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": 4,
+   "efeito": "Elfos lutam com -4. Ignora nível 4 ou menos, exceto Elfos.",
+   "coisa_ruim": "Morte.",
+   "copias": 1,
+   "imagens": [
+    "b034"
+   ],
+   "ignora_exceto": "Elfo",
+   "perde": [
+    {
+     "morte": true
+    }
+   ]
+  },
+  {
+   "id": "vendedor-de-seguros",
+   "nome": "Vendedor de Seguros",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 14,
+   "tesouros": 4,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Seu nível não conta: lute só com os bônus.",
+   "coisa_ruim": "Perde itens que somem 1.000 de ouro, ou tudo se não tiver o bastante.",
+   "copias": 1,
+   "imagens": [
+    "b038"
+   ],
+   "sem_nivel": true,
+   "perde": [
+    {
+     "ouro": 1000,
+     "de": "itens"
+    }
+   ]
+  },
+  {
+   "id": "octaedro-gelatinoso",
+   "nome": "Octaedro Gelatinoso",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 2,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 1,
+   "ignora_ate_nivel": null,
+   "efeito": "+1 para Fugir.",
+   "coisa_ruim": "Perde todos os itens Grandes.",
+   "copias": 1,
+   "imagens": [
+    "b040"
+   ],
+   "perde": [
+    {
+     "itens": "grandes"
+    }
+   ]
+  },
+  {
+   "id": "paga-pau-de-vampiro",
+   "nome": "Paga Pau de Vampiro",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 12,
+   "tesouros": 3,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Um Clérigo pode espantá-lo em vez de lutar: leva o Tesouro, mas não ganha nível.",
+   "coisa_ruim": "Perde 3 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b033"
+   ],
+   "aviso_para": {
+    "Clérigo": "pode espantar e levar o Tesouro, sem ganhar nível"
+   },
+   "perde": [
+    {
+     "niveis": 3
+    }
+   ],
+   "saida": {
+    "nome": "{quem} afugenta o vampiro",
+    "quem": [
+     "Clérigo"
+    ],
+    "tesouros": "todos"
+   }
+  },
+  {
+   "id": "troll-da-internet",
+   "nome": "Troll da Internet",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 10,
+   "tesouros": 3,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Sem poderes especiais.",
+   "coisa_ruim": "O(s) jogador(es) de maior nível pega(m) um item seu.",
+   "copias": 1,
+   "imagens": [
+    "b035"
+   ],
+   "perde": [
+    {
+     "de": "itens",
+     "mao": "Quem tem o maior nível pega um item seu. Se houver empate, cada um pega o seu."
+    }
+   ]
+  },
+  {
+   "id": "amazona",
+   "nome": "Amazona",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 8,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Não ataca mulheres nem quem mudou de sexo: em vez disso, dá 1 Tesouro.",
+   "coisa_ruim": "Perde a(s) Classe(s). Sem Classe, perde 3 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b042"
+   ],
+   "aviso_para": {
+    "Mulher": "não é atacada e ganha 1 Tesouro"
+   },
+   "perde": [
+    {
+     "tipo": [
+      "classe"
+     ],
+     "senao": 3
+    }
+   ],
+   "saida": {
+    "nome": "A Amazona não ataca {quem}",
+    "quem": [
+     "Mulher"
+    ],
+    "mudou_sexo": true,
+    "tesouros": 1
+   }
+  },
+  {
+   "id": "golem-de-os-que-fumam-a-pedra",
+   "nome": "Golem de (Os Que Fumam a) Pedra",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 14,
+   "tesouros": 4,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Você pode escolher não lutar e deixar o Tesouro com ele. Halflings são obrigados a lutar.",
+   "coisa_ruim": "Morte.",
+   "copias": 1,
+   "imagens": [
+    "b048"
+   ],
+   "aviso_para": {
+    "Halfling": "é obrigado a lutar"
+   },
+   "perde": [
+    {
+     "morte": true
+    }
+   ],
+   "saida": {
+    "nome": "Acenar para o Golem e continuar andando",
+    "exceto": "Halfling",
+    "tesouros": "nenhum"
+   }
+  },
+  {
+   "id": "pit-bull",
+   "nome": "Pit Bull",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 2,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Largar uma varinha, vara ou cajado garante Fuga automática.",
+   "coisa_ruim": "Perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b045"
+   ],
+   "perde": [
+    {
+     "niveis": 2
+    }
+   ]
+  },
+  {
+   "id": "rei-tut",
+   "nome": "Rei Tut",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 16,
+   "tesouros": 4,
+   "niveis_ganhos": 2,
+   "morto_vivo": true,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": 3,
+   "efeito": "Ignora nível 3 ou menos. Os demais perdem 2 níveis mesmo se escaparem.",
+   "coisa_ruim": "Perde todos os itens e todas as cartas da mão.",
+   "copias": 1,
+   "imagens": [
+    "b049"
+   ],
+   "perde": [
+    {
+     "itens": "todos",
+     "mao": "Descarte também a mão inteira."
+    }
+   ],
+   "custo_fuga": 2
+  },
+  {
+   "id": "vaso-de-planta",
+   "nome": "Vaso de Planta",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 1,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Fuga automática. Elfos compram 1 Tesouro extra ao vencer.",
+   "coisa_ruim": null,
+   "copias": 1,
+   "imagens": [
+    "b054"
+   ],
+   "fuga": "sempre",
+   "aviso_para": {
+    "Elfo": "compra 1 Tesouro extra ao vencer"
+   },
+   "tesouro_extra_para": {
+    "Elfo": 1
+   }
+  },
+  {
+   "id": "3-872-orcs",
+   "nome": "3.872 Orcs",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 10,
+   "tesouros": 3,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Anão": 6
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+6 contra Anões.",
+   "coisa_ruim": "Role um dado: 1 ou 2 é morte; senão, perde níveis iguais ao resultado.",
+   "copias": 1,
+   "imagens": [
+    "b053"
+   ],
+   "perde": [
+    {
+     "dado": "niveis",
+     "morte_ate": 2
+    }
+   ]
+  },
+  {
+   "id": "chupa-cara",
+   "nome": "Chupa Cara",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 8,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Elfo": 6
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+6 contra Elfos.",
+   "coisa_ruim": "Perde o que estiver usando na cabeça e 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b055"
+   ],
+   "perde": [
+    {
+     "usando": [
+      "cabeca"
+     ],
+     "niveis": 1
+    }
+   ]
+  },
+  {
+   "id": "ratricinha-com-porrete",
+   "nome": "Ratricinha com Porrete",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 1,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Clérigo": 3
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+3 contra Clérigos.",
+   "coisa_ruim": "Perde 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b059"
+   ],
+   "perde": [
+    {
+     "niveis": 1
+    }
+   ]
+  },
+  {
+   "id": "nerd-histerico",
+   "nome": "Nerd Histérico",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 6,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {
+    "Guerreiro": 6
+   },
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "+6 contra Guerreiros.",
+   "coisa_ruim": "Perde todas as cartas de Raça e Classe em jogo.",
+   "copias": 1,
+   "imagens": [
+    "b066"
+   ],
+   "perde": [
+    {
+     "tipo": [
+      "raca",
+      "classe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coreto-aterrorizante",
+   "nome": "Coreto Aterrorizante",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 8,
+   "tesouros": 2,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Ninguém pode ajudar: enfrente sozinho.",
+   "coisa_ruim": "Perde 3 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b061"
+   ],
+   "sem_ajuda": true,
+   "perde": [
+    {
+     "niveis": 3
+    }
+   ]
+  },
+  {
+   "id": "joao-do-caixao",
+   "nome": "João do Caixão",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 2,
+   "tesouros": 1,
+   "niveis_ganhos": 1,
+   "morto_vivo": true,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Se precisar Fugir, perde 1 nível mesmo escapando.",
+   "coisa_ruim": "Perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b063"
+   ],
+   "perde": [
+    {
+     "niveis": 2
+    }
+   ],
+   "custo_fuga": 1
+  },
+  {
+   "id": "nariz-flutuante",
+   "nome": "Nariz Flutuante",
+   "baralho": "porta",
+   "tipo": "monstro",
+   "nivel": 10,
+   "tesouros": 3,
+   "niveis_ganhos": 1,
+   "morto_vivo": false,
+   "bonus_contra": {},
+   "mod_fuga": 0,
+   "ignora_ate_nivel": null,
+   "efeito": "Um item de 200 de ouro ou mais serve de suborno para evitar a luta.",
+   "coisa_ruim": "Perde 3 níveis. A Fuga falha automaticamente.",
+   "copias": 1,
+   "imagens": [
+    "b065"
+   ],
+   "fuga": "nunca",
+   "perde": [
+    {
+     "niveis": 3
+    }
+   ],
+   "saida": {
+    "nome": "Subornar o Nariz",
+    "paga_ouro": 200,
+    "tesouros": "nenhum",
+    "nota": "Custa um item de 200 de ouro ou mais."
+   }
+  },
+  {
+   "id": "anciao",
+   "nome": "Ancião",
+   "baralho": "porta",
+   "tipo": "ampliador",
+   "efeito": "+10 para um monstro. +2 Tesouros se for derrotado.",
+   "bonus": 10,
+   "tesouros_extra": 2,
+   "copias": 1,
+   "imagens": [
+    "b162"
+   ]
+  },
+  {
+   "id": "imenso",
+   "nome": "Imenso",
+   "baralho": "porta",
+   "tipo": "ampliador",
+   "efeito": "+10 para um monstro. +2 Tesouros se for derrotado.",
+   "bonus": 10,
+   "tesouros_extra": 2,
+   "copias": 1,
+   "imagens": [
+    "b020"
+   ]
+  },
+  {
+   "id": "inteligente",
+   "nome": "Inteligente",
+   "baralho": "porta",
+   "tipo": "ampliador",
+   "efeito": "+5 para um monstro. +1 Tesouro se for derrotado.",
+   "bonus": 5,
+   "tesouros_extra": 1,
+   "copias": 1,
+   "imagens": [
+    "b007"
+   ]
+  },
+  {
+   "id": "em-furia",
+   "nome": "Em Fúria!",
+   "baralho": "porta",
+   "tipo": "ampliador",
+   "efeito": "+5 para um monstro. +1 Tesouro se for derrotado.",
+   "bonus": 5,
+   "tesouros_extra": 1,
+   "copias": 1,
+   "imagens": [
+    "b047"
+   ]
+  },
+  {
+   "id": "bebe",
+   "nome": "Bebê",
+   "baralho": "porta",
+   "tipo": "ampliador",
+   "efeito": "-5 para um monstro. 1 Tesouro a menos se for derrotado (mínimo 1).",
+   "bonus": -5,
+   "tesouros_extra": -1,
+   "copias": 1,
+   "imagens": [
+    "b022"
+   ]
+  },
+  {
+   "id": "amiguinho",
+   "nome": "Amiguinho",
+   "baralho": "porta",
+   "tipo": "ampliador",
+   "efeito": "Surge uma cópia do monstro, com o mesmo nível e bônus. Cada um rende níveis e Tesouros.",
+   "bonus": null,
+   "tesouros_extra": null,
+   "copias": 1,
+   "imagens": [
+    "b058"
+   ]
+  },
+  {
+   "id": "maldicao-imposto-de-renda",
+   "nome": "Maldição! Imposto de Renda",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Descarte um item. Cada outro jogador descarta itens de valor igual ou maior; quem não alcançar perde todos os itens e 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b165"
+   ],
+   "perde": [
+    {
+     "escolhe": 1,
+     "de": "itens",
+     "mao": "Depois, cada outro jogador descarta itens de valor igual ou maior. Quem não alcançar perde todos os itens e 1 nível."
+    }
+   ]
+  },
+  {
+   "id": "maldicao-galinha-na-cabeca",
+   "nome": "Maldição! Galinha na Cabeça",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "-1 em todas as rolagens de dado. Sai junto quando algo remover o que está na sua cabeça.",
+   "copias": 1,
+   "imagens": [
+    "b167"
+   ],
+   "mod_fuga": -1,
+   "dura": "sempre",
+   "sai_com": "cabeca",
+   "mod_dado": -1
+  },
+  {
+   "id": "maldicao-realmente-irritante",
+   "nome": "Maldição! Realmente Irritante",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Perde o item de maior bônus.",
+   "copias": 1,
+   "imagens": [
+    "b163"
+   ],
+   "perde": [
+    {
+     "itens": "maior"
+    }
+   ]
+  },
+  {
+   "id": "maldicao-mudanca-de-classe",
+   "nome": "Maldição! Mudança de Classe",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Troque sua Classe pela primeira carta de Classe do descarte. Se não houver, fique sem Classe. Sem Classe agora, nada acontece.",
+   "copias": 1,
+   "imagens": [
+    "b002"
+   ],
+   "perde": [
+    {
+     "escolhe": 1,
+     "de": "classe",
+     "troca": true,
+     "mao": "Depois, ponha na ficha a primeira carta de Classe do descarte, se houver."
+    }
+   ]
+  },
+  {
+   "id": "maldicao-mudanca-de-raca",
+   "nome": "Maldição! Mudança de Raça",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Troque sua Raça pela primeira carta de Raça do descarte. Se não houver, vire Humano. Sem Raça agora, nada acontece.",
+   "copias": 1,
+   "imagens": [
+    "b039"
+   ],
+   "perde": [
+    {
+     "escolhe": 1,
+     "de": "raca",
+     "troca": true,
+     "mao": "Depois, ponha na ficha a primeira carta de Raça do descarte, se houver."
+    }
+   ]
+  },
+  {
+   "id": "maldicao-mudanca-de-sexo",
+   "nome": "Maldição! Mudança de Sexo",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "-5 no próximo combate. A mudança é permanente.",
+   "copias": 1,
+   "imagens": [
+    "b010"
+   ],
+   "dura": "combate",
+   "troca_sexo": true,
+   "proximo_combate": -5
+  },
+  {
+   "id": "maldicao-perca-1-nivel",
+   "nome": "Maldição! Perca 1 Nível",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Perde 1 nível.",
+   "copias": 2,
+   "imagens": [
+    "b006",
+    "b036"
+   ],
+   "perde": [
+    {
+     "niveis": 1
+    }
+   ]
+  },
+  {
+   "id": "maldicao-pato-do-apocalipse",
+   "nome": "Maldição! Pato do Apocalipse",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Perde 2 níveis.",
+   "copias": 1,
+   "imagens": [
+    "b023"
+   ],
+   "perde": [
+    {
+     "niveis": 2
+    }
+   ]
+  },
+  {
+   "id": "maldicao-perca-1-item-pequeno",
+   "nome": "Maldição! Perca 1 Item Pequeno",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Descarte um item Pequeno à sua escolha (tudo que não é Grande).",
+   "copias": 2,
+   "imagens": [
+    "b026",
+    "b027"
+   ],
+   "perde": [
+    {
+     "escolhe": 1,
+     "de": "pequenos"
+    }
+   ]
+  },
+  {
+   "id": "maldicao-perca-1-item-grande",
+   "nome": "Maldição! Perca 1 Item Grande",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Descarte um item Grande à sua escolha.",
+   "copias": 1,
+   "imagens": [
+    "b056"
+   ],
+   "perde": [
+    {
+     "escolhe": 1,
+     "de": "grandes"
+    }
+   ]
+  },
+  {
+   "id": "maldicao-cabeca",
+   "nome": "Maldição! Cabeça",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Perde o que estiver usando na cabeça.",
+   "copias": 1,
+   "imagens": [
+    "b029"
+   ],
+   "perde": [
+    {
+     "usando": [
+      "cabeca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maldicao-calcados",
+   "nome": "Maldição! Calçados",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Perde os calçados em uso.",
+   "copias": 1,
+   "imagens": [
+    "b031"
+   ],
+   "perde": [
+    {
+     "usando": [
+      "calcado"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maldicao-armadura",
+   "nome": "Maldição! Armadura",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Perde a armadura em uso.",
+   "copias": 1,
+   "imagens": [
+    "b057"
+   ],
+   "perde": [
+    {
+     "usando": [
+      "armadura"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maldicao-espelho-magico",
+   "nome": "Maldição! Espelho Mágico",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "No próximo combate, só armaduras dão bônus. Um Anel do Desejo usado antes cancela.",
+   "copias": 1,
+   "imagens": [
+    "b037"
+   ],
+   "dura": "combate",
+   "so_armadura": true
+  },
+  {
+   "id": "maldicao-perca-2-cartas",
+   "nome": "Maldição! Perca 2 Cartas",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "O jogador à sua esquerda pega uma carta da sua mão; depois, o da direita pega outra.",
+   "copias": 1,
+   "imagens": [
+    "b044"
+   ],
+   "perde": [
+    {
+     "mao": "O jogador à sua esquerda pega uma carta da sua mão; depois, o da direita pega outra."
+    }
+   ]
+  },
+  {
+   "id": "maldicao-perca-sua-raca",
+   "nome": "Maldição! Perca sua Raça",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Descarte suas cartas de Raça e vire Humano.",
+   "copias": 1,
+   "imagens": [
+    "b046"
+   ],
+   "perde": [
+    {
+     "tipo": [
+      "raca"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maldicao-perca-sua-classe",
+   "nome": "Maldição! Perca sua Classe",
+   "baralho": "porta",
+   "tipo": "maldicao",
+   "efeito": "Descarte uma Classe (à sua escolha, se tiver 2). Sem Classe, perde 1 nível.",
+   "copias": 1,
+   "imagens": [
+    "b041"
+   ],
+   "perde": [
+    {
+     "escolhe": 1,
+     "de": "classe",
+     "senao": 1
+    }
+   ]
+  },
+  {
+   "id": "em-horario-de-almoco",
+   "nome": "Em Horário de Almoço",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Durante um combate: descarte o(s) monstro(s) e quem estava lutando compra 2 Tesouros.",
+   "copias": 1,
+   "imagens": [
+    "b166"
+   ],
+   "saida": {
+    "tesouros": 2,
+    "combate_inteiro": true
+   }
+  },
+  {
+   "id": "monstro-errante",
+   "nome": "Monstro Errante",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Junte um monstro da sua mão a um combate em andamento. As Fugas são feitas separadamente.",
+   "copias": 3,
+   "imagens": [
+    "b025",
+    "b050",
+    "b168"
+   ]
+  },
+  {
+   "id": "ilusao",
+   "nome": "Ilusão",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Troque um monstro do combate, com seus modificadores, por um monstro da sua mão.",
+   "copias": 1,
+   "imagens": [
+    "b004"
+   ],
+   "troca_monstro": true
+  },
+  {
+   "id": "mestico",
+   "nome": "Mestiço",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Tenha 2 Raças com tudo de ambas, ou 1 Raça só com as vantagens. Sai se você perder a Raça.",
+   "copias": 2,
+   "imagens": [
+    "b016",
+    "b018"
+   ]
+  },
+  {
+   "id": "super-munchkin",
+   "nome": "Super Munchkin",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Tenha 2 Classes com tudo de ambas, ou 1 Classe só com as vantagens. Sai se você perder a Classe.",
+   "copias": 2,
+   "imagens": [
+    "b024",
+    "b060"
+   ]
+  },
+  {
+   "id": "isso-e-trapaca",
+   "nome": "Isso é Trapaça!",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Permite ter e usar um item que quebraria as regras. Sai quando você perder o item.",
+   "copias": 1,
+   "imagens": [
+    "b043"
+   ]
+  },
+  {
+   "id": "intervencao-divina",
+   "nome": "Intervenção Divina",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Todos os Clérigos ganham 1 nível na hora, mesmo que isso encerre o jogo.",
+   "copias": 1,
+   "imagens": [
+    "b052"
+   ]
+  },
+  {
+   "id": "da-uma-maozinha",
+   "nome": "Dá uma Mãozinha!",
+   "baralho": "porta",
+   "tipo": "especial",
+   "efeito": "Em combate, pegue um item de outro jogador, desde que ele faça a diferença entre perder e vencer.",
+   "copias": 1,
+   "imagens": [
+    "b051"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "Elfo",
+   "baralho": "porta",
+   "tipo": "raca",
+   "efeito": "+1 para Fugir. Ganha 1 nível por monstro que ajudar a matar.",
+   "mod_fuga": 1,
+   "copias": 3,
+   "imagens": [
+    "b069",
+    "b070",
+    "b078"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "Anão",
+   "baralho": "porta",
+   "tipo": "raca",
+   "efeito": "Carrega quantos itens Grandes quiser. Limite de 6 cartas na mão.",
+   "limite_mao": 6,
+   "copias": 3,
+   "imagens": [
+    "b064",
+    "b067",
+    "b068"
+   ]
+  },
+  {
+   "id": "halfling",
+   "nome": "Halfling",
+   "baralho": "porta",
+   "tipo": "raca",
+   "efeito": "Uma vez por turno, vende um item pelo dobro. Pode descartar uma carta para repetir a primeira Fuga que falhar.",
+   "copias": 3,
+   "imagens": [
+    "b073",
+    "b076",
+    "b077"
+   ]
+  },
+  {
+   "id": "guerreiro",
+   "nome": "Guerreiro",
+   "baralho": "porta",
+   "tipo": "classe",
+   "efeito": "Vence empates. Fúria: descarte até 3 cartas no combate, +1 cada.",
+   "vence_empate": true,
+   "copias": 3,
+   "imagens": [
+    "b081",
+    "b083",
+    "b085"
+   ]
+  },
+  {
+   "id": "mago",
+   "nome": "Mago",
+   "baralho": "porta",
+   "tipo": "classe",
+   "efeito": "Voo: descarte até 3 cartas ao Fugir, +1 cada. Enfeitiçar: descarte a mão (mín. 3) para tirar um monstro; leva o Tesouro, sem níveis.",
+   "copias": 3,
+   "imagens": [
+    "b071",
+    "b072",
+    "b080"
+   ],
+   "saida": {
+    "nome": "Enfeitiçar de {quem}",
+    "tesouros": "todos",
+    "nota": "Descarte a mão inteira, no mínimo 3 cartas."
+   }
+  },
+  {
+   "id": "clerigo",
+   "nome": "Clérigo",
+   "baralho": "porta",
+   "tipo": "classe",
+   "efeito": "Ressurreição: ao comprar carta aberta, pode pegar o topo do descarte e então descartar uma carta da mão. Espantar: até 3 cartas contra Morto-vivo, +3 cada.",
+   "copias": 3,
+   "imagens": [
+    "b079",
+    "b082",
+    "b084"
+   ]
+  },
+  {
+   "id": "ladrao",
+   "nome": "Ladrão",
+   "baralho": "porta",
+   "tipo": "classe",
+   "efeito": "Apunhalar: descarte uma carta para dar -2 a um jogador em combate, uma vez por vítima. Roubar: descarte uma carta e role; 4+ rouba um item Pequeno, senão perde 1 nível.",
+   "copias": 3,
+   "imagens": [
+    "b062",
+    "b074",
+    "b075"
+   ]
+  },
+  {
+   "id": "elmo-da-coragem",
+   "nome": "Elmo da Coragem",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": 200,
+   "slot": "cabeca",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b088"
+   ]
+  },
+  {
+   "id": "espetinho-de-rato",
+   "nome": "Espetinho de Rato",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": null,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": "Descarte para escapar de um monstro de nível 8 ou menos.",
+   "copias": 1,
+   "imagens": [
+    "b101"
+   ]
+  },
+  {
+   "id": "armadura-de-couro",
+   "nome": "Armadura de Couro",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": 200,
+   "slot": "armadura",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b107"
+   ]
+  },
+  {
+   "id": "botas-de-chutar-a-bunda",
+   "nome": "Botas de Chutar a Bunda",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 2,
+   "ouro": 400,
+   "slot": "calcado",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b111"
+   ]
+  },
+  {
+   "id": "pedra-gigante",
+   "nome": "Pedra Gigante",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": null,
+   "slot": "2_maos",
+   "grande": true,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b115"
+   ]
+  },
+  {
+   "id": "espa-dona",
+   "nome": "Espa-Dona",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Mulher",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b110"
+   ]
+  },
+  {
+   "id": "lanca-muito-grande",
+   "nome": "Lança Muito Grande",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": 200,
+   "slot": "2_maos",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b114"
+   ]
+  },
+  {
+   "id": "espada-bastarda-traicoeira",
+   "nome": "Espada Bastarda Traiçoeira",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 2,
+   "ouro": 400,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b116"
+   ]
+  },
+  {
+   "id": "serra-eletrica-de-mutilacao-sangrenta",
+   "nome": "Serra Elétrica de Mutilação Sangrenta",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 600,
+   "slot": "2_maos",
+   "grande": true,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b118"
+   ]
+  },
+  {
+   "id": "titulo-realmente-impressionante",
+   "nome": "Título Realmente Impressionante",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": null,
+   "slot": null,
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b120"
+   ]
+  },
+  {
+   "id": "joelheiras-da-seducao",
+   "nome": "Joelheiras da Sedução",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": null,
+   "ouro": 600,
+   "slot": null,
+   "grande": false,
+   "so_para": null,
+   "proibido_para": "Clérigo",
+   "efeito": "Alguém de nível maior que o seu não pode recusar ajudar nem cobrar por isso. Você não sobe de nível nesse combate.",
+   "copias": 1,
+   "imagens": [
+    "b125"
+   ]
+  },
+  {
+   "id": "sandalias-da-protecao",
+   "nome": "Sandálias da Proteção",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": null,
+   "ouro": 700,
+   "slot": "calcado",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": "Maldições compradas por você ao Abrir uma Porta não têm efeito. As lançadas por outros valem.",
+   "copias": 1,
+   "imagens": [
+    "b127"
+   ],
+   "protege": "se a Maldição saiu ao Abrir uma Porta, não tem efeito"
+  },
+  {
+   "id": "joelheiras-pontiagudas",
+   "nome": "Joelheiras Pontiagudas",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": 200,
+   "slot": null,
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b129"
+   ]
+  },
+  {
+   "id": "broquel-da-bravata",
+   "nome": "Broquel da Bravata",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 2,
+   "ouro": 400,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b131"
+   ]
+  },
+  {
+   "id": "armadura-pegajosa",
+   "nome": "Armadura Pegajosa",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": 200,
+   "slot": "armadura",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b126"
+   ]
+  },
+  {
+   "id": "armadura-flamejante",
+   "nome": "Armadura Flamejante",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 2,
+   "ouro": 400,
+   "slot": "armadura",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b130"
+   ]
+  },
+  {
+   "id": "tuba-encantada",
+   "nome": "Tuba Encantada",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": null,
+   "ouro": 300,
+   "slot": "1_mao",
+   "grande": true,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": "+3 para Fugir. Se escapar, compre 1 Tesouro.",
+   "mod_fuga": 3,
+   "copias": 1,
+   "imagens": [
+    "b132"
+   ]
+  },
+  {
+   "id": "elmo-chifrudo",
+   "nome": "Elmo Chifrudo",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 1,
+   "ouro": 600,
+   "slot": "cabeca",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": "+3 para Elfos (em vez de +1).",
+   "bonus_por": {
+    "Elfo": 3
+   },
+   "copias": 1,
+   "imagens": [
+    "b137"
+   ]
+  },
+  {
+   "id": "arco-com-fitinhas",
+   "nome": "Arco com Fitinhas",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 4,
+   "ouro": 800,
+   "slot": "2_maos",
+   "grande": false,
+   "so_para": "Elfo",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b139"
+   ]
+  },
+  {
+   "id": "florete-da-injustica",
+   "nome": "Florete da Injustiça",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 600,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Elfo",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b141"
+   ]
+  },
+  {
+   "id": "armadura-rechonchuda",
+   "nome": "Armadura Rechonchuda",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "armadura",
+   "grande": false,
+   "so_para": "Anão",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b143"
+   ]
+  },
+  {
+   "id": "martelo-detona-joelho",
+   "nome": "Martelo Detona Joelho",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 4,
+   "ouro": 600,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Anão",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b145"
+   ]
+  },
+  {
+   "id": "alabarda-suica",
+   "nome": "Alabarda Suíça",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 4,
+   "ouro": 600,
+   "slot": "2_maos",
+   "grande": true,
+   "so_para": "Humano",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b136"
+   ]
+  },
+  {
+   "id": "cacete-do-complexo-de-inferioridade",
+   "nome": "Cacete do Complexo de Inferioridade",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Homem",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b138"
+   ]
+  },
+  {
+   "id": "escudo-onipresente",
+   "nome": "Escudo Onipresente",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 4,
+   "ouro": 600,
+   "slot": "1_mao",
+   "grande": true,
+   "so_para": "Guerreiro",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b140"
+   ]
+  },
+  {
+   "id": "escada-de-mao",
+   "nome": "Escada de Mão",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": null,
+   "grande": true,
+   "so_para": "Halfling",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b142"
+   ]
+  },
+  {
+   "id": "hamburguer-de-cadaveres-com-anchovas",
+   "nome": "Hambúrguer de Cadáveres com Anchovas",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": null,
+   "grande": false,
+   "so_para": "Halfling",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b144"
+   ]
+  },
+  {
+   "id": "ralador-de-queijo-da-paz",
+   "nome": "Ralador de Queijo da Paz",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Clérigo",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b147"
+   ]
+  },
+  {
+   "id": "manto-das-sombras",
+   "nome": "Manto das Sombras",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 4,
+   "ouro": 600,
+   "slot": null,
+   "grande": false,
+   "so_para": "Ladrão",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b149"
+   ]
+  },
+  {
+   "id": "bandana-de-machao",
+   "nome": "Bandana de Machão",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "cabeca",
+   "grande": false,
+   "so_para": "Humano",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b151"
+   ]
+  },
+  {
+   "id": "meia-calca-da-forca-do-gigante",
+   "nome": "Meia Calça da Força do Gigante",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 600,
+   "slot": null,
+   "grande": false,
+   "so_para": null,
+   "proibido_para": "Guerreiro",
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b153"
+   ]
+  },
+  {
+   "id": "armadura-de-mithril",
+   "nome": "Armadura de Mithril",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 600,
+   "slot": "armadura",
+   "grande": true,
+   "so_para": null,
+   "proibido_para": "Mago",
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b146"
+   ]
+  },
+  {
+   "id": "maca-afiada",
+   "nome": "Maça Afiada",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 4,
+   "ouro": 600,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Clérigo",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b148"
+   ]
+  },
+  {
+   "id": "chapeu-de-bruxo-do-poder",
+   "nome": "Chapéu de Bruxo do Poder",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "cabeca",
+   "grande": false,
+   "so_para": "Mago",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b150"
+   ]
+  },
+  {
+   "id": "espada-que-canta-e-danca",
+   "nome": "Espada Que Canta e Dança",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 2,
+   "ouro": 400,
+   "slot": null,
+   "grande": false,
+   "so_para": null,
+   "proibido_para": "Ladrão",
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b152"
+   ]
+  },
+  {
+   "id": "cajado-de-napalm",
+   "nome": "Cajado de Napalm",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 5,
+   "ouro": 800,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Mago",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b154"
+   ]
+  },
+  {
+   "id": "adaga-da-traicao",
+   "nome": "Adaga da Traição",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": 3,
+   "ouro": 400,
+   "slot": "1_mao",
+   "grande": false,
+   "so_para": "Ladrão",
+   "proibido_para": null,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b157"
+   ]
+  },
+  {
+   "id": "botas-para-correr-muito-rapido",
+   "nome": "Botas para Correr Muito Rápido",
+   "baralho": "tesouro",
+   "tipo": "item",
+   "bonus": null,
+   "ouro": 400,
+   "slot": "calcado",
+   "grande": false,
+   "so_para": null,
+   "proibido_para": null,
+   "efeito": "+2 para Fugir.",
+   "mod_fuga": 2,
+   "copias": 1,
+   "imagens": [
+    "b156"
+   ]
+  },
+  {
+   "id": "escudeiro-fiel",
+   "nome": "Escudeiro Fiel",
+   "baralho": "tesouro",
+   "tipo": "especial",
+   "bonus": 1,
+   "ouro": null,
+   "efeito": "Carrega 1 item extra, mesmo contra as regras; se ele sair, o item vai junto. Descarte para escapar de qualquer monstro.",
+   "copias": 1,
+   "imagens": [
+    "b128"
+   ]
+  },
+  {
+   "id": "tesouros",
+   "nome": "Tesouros!",
+   "baralho": "tesouro",
+   "tipo": "especial",
+   "efeito": "Compre mais 3 Tesouros, do mesmo jeito que esta carta foi comprada (abertos ou fechados).",
+   "copias": 1,
+   "imagens": [
+    "b104"
+   ]
+  },
+  {
+   "id": "anel-do-desejo",
+   "nome": "Anel do Desejo",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 500,
+   "efeito": "Cancela qualquer Maldição, a qualquer momento.",
+   "copias": 2,
+   "imagens": [
+    "b086",
+    "b089"
+   ],
+   "protege": "descarte-o para cancelar qualquer Maldição"
+  },
+  {
+   "id": "lampada-magica",
+   "nome": "Lâmpada Mágica",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 500,
+   "efeito": "No seu turno, some com um monstro, mesmo após Fuga falha. Se era o único, leva o Tesouro, sem nível.",
+   "copias": 1,
+   "imagens": [
+    "b090"
+   ],
+   "saida": {
+    "tesouros": "se_unico",
+    "mesmo_fugindo": true,
+    "nota": "Só no próprio turno, mesmo depois de falhar na Fuga."
+   }
+  },
+  {
+   "id": "pocao-da-amizade",
+   "nome": "Poção da Amizade",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 200,
+   "efeito": "Descarte todos os monstros do combate. Ninguém ganha Tesouro.",
+   "copias": 1,
+   "imagens": [
+    "b092"
+   ],
+   "saida": {
+    "tesouros": "nenhum",
+    "combate_inteiro": true
+   }
+  },
+  {
+   "id": "pocao-explosiva-congelante",
+   "nome": "Poção Explosiva Congelante",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 3,
+   "ouro": 100,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b094"
+   ]
+  },
+  {
+   "id": "pocao-de-veneno-flamejante",
+   "nome": "Poção de Veneno Flamejante",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 3,
+   "ouro": 100,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b093"
+   ]
+  },
+  {
+   "id": "pocao-de-halitose",
+   "nome": "Poção de Halitose",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 2,
+   "ouro": 100,
+   "efeito": "Vale para qualquer um dos lados do combate. Ou mata o Nariz Flutuante na hora.",
+   "copias": 1,
+   "imagens": [
+    "b091"
+   ],
+   "saida": {
+    "tesouros": "todos",
+    "contra": [
+     "Nariz Flutuante",
+     "Nariz Sombrio"
+    ],
+    "mata": true
+   }
+  },
+  {
+   "id": "tubo-de-cola",
+   "nome": "Tubo de Cola",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 100,
+   "efeito": "Obriga quem conseguiu Fugir a rolar de novo, mesmo se a Fuga foi automática.",
+   "copias": 1,
+   "imagens": [
+    "b095"
+   ]
+  },
+  {
+   "id": "isotonico-sabor-enxofre",
+   "nome": "Isotônico Sabor Enxofre",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 2,
+   "ouro": 200,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b096"
+   ]
+  },
+  {
+   "id": "dado-viciado",
+   "nome": "Dado Viciado",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 300,
+   "efeito": "Depois de rolar um dado, escolha o resultado.",
+   "copias": 1,
+   "imagens": [
+    "b098"
+   ]
+  },
+  {
+   "id": "agua-mineral-de-marca",
+   "nome": "Água Mineral de Marca",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 2,
+   "ouro": 100,
+   "efeito": "Só ajuda Elfos: +2 para cada Elfo no combate.",
+   "copias": 1,
+   "imagens": [
+    "b100"
+   ],
+   "por_participante": "Elfo"
+  },
+  {
+   "id": "varinha-de-zahori",
+   "nome": "Varinha de Zahori",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 1100,
+   "efeito": "Pegue qualquer carta das pilhas de descarte.",
+   "copias": 1,
+   "imagens": [
+    "b102"
+   ]
+  },
+  {
+   "id": "pocao-da-coragem-estupida",
+   "nome": "Poção da Coragem Estúpida",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 2,
+   "ouro": 100,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b099"
+   ]
+  },
+  {
+   "id": "bexigas-bonitinhas",
+   "nome": "Bexigas Bonitinhas",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 5,
+   "ouro": null,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b105"
+   ]
+  },
+  {
+   "id": "doppelganger",
+   "nome": "Doppelganger",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 300,
+   "efeito": "Dobra seu nível e seus bônus. Só se você estiver lutando sozinho.",
+   "copias": 1,
+   "imagens": [
+    "b106"
+   ]
+  },
+  {
+   "id": "pocao-acida-eletrorradioativa",
+   "nome": "Poção Ácida Eletrorradioativa",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 5,
+   "ouro": 200,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b108"
+   ]
+  },
+  {
+   "id": "cocao-de-ponfusao",
+   "nome": "Coção de Ponfusão",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 3,
+   "ouro": 100,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b112"
+   ]
+  },
+  {
+   "id": "pocao-de-polimorfismo",
+   "nome": "Poção de Polimorfismo",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 1300,
+   "efeito": "Um monstro vai embora e deixa o Tesouro.",
+   "copias": 1,
+   "imagens": [
+    "b113"
+   ],
+   "saida": {
+    "tesouros": "todos"
+   }
+  },
+  {
+   "id": "barreira-instantanea",
+   "nome": "Barreira Instantânea",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 300,
+   "efeito": "Um ou dois jogadores escapam automaticamente do combate.",
+   "copias": 1,
+   "imagens": [
+    "b117"
+   ]
+  },
+  {
+   "id": "missil-magico",
+   "nome": "Míssil Mágico",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 5,
+   "ouro": 300,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b119"
+   ]
+  },
+  {
+   "id": "pocao-do-sono",
+   "nome": "Poção do Sono",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": 2,
+   "ouro": 100,
+   "efeito": "Vale para qualquer um dos lados do combate.",
+   "copias": 1,
+   "imagens": [
+    "b121"
+   ]
+  },
+  {
+   "id": "pocao-da-transferencia",
+   "nome": "Poção da Transferência",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 300,
+   "efeito": "Outro jogador, à sua escolha, assume o combate e as recompensas. Depois, você pode Saquear a Sala.",
+   "copias": 1,
+   "imagens": [
+    "b134"
+   ],
+   "passa_combate": true
+  },
+  {
+   "id": "pocao-de-invisibilidade",
+   "nome": "Poção de Invisibilidade",
+   "baralho": "tesouro",
+   "tipo": "uso_unico",
+   "bonus": null,
+   "ouro": 200,
+   "efeito": "Quando sua Fuga falhar, escape automaticamente.",
+   "copias": 1,
+   "imagens": [
+    "b135"
+   ]
+  },
+  {
+   "id": "roubar-1-nivel",
+   "nome": "Roubar 1 Nível",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": "Escolha um jogador: você ganha 1 nível e ele perde 1.",
+   "copias": 1,
+   "imagens": [
+    "b087"
+   ],
+   "rouba_nivel": true
+  },
+  {
+   "id": "mutilar-os-cadaveres",
+   "nome": "Mutilar os Cadáveres",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": "Só depois de um combate, que pode ser de outro jogador.",
+   "copias": 1,
+   "imagens": [
+    "b097"
+   ]
+  },
+  {
+   "id": "invocar-regras-obscuras",
+   "nome": "Invocar Regras Obscuras",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b103"
+   ]
+  },
+  {
+   "id": "pocao-de-virar-macho",
+   "nome": "Poção de Virar Macho",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b109"
+   ]
+  },
+  {
+   "id": "erro-de-soma-conveniente",
+   "nome": "Erro de Soma Conveniente",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b123"
+   ]
+  },
+  {
+   "id": "massacre-de-formigas-com-agua-fervendo",
+   "nome": "Massacre de Formigas com Água Fervendo",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b122"
+   ]
+  },
+  {
+   "id": "choramingar-com-o-mestre",
+   "nome": "Choramingar com o Mestre",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": "Não pode ser usada por quem está no maior nível, mesmo empatado.",
+   "copias": 1,
+   "imagens": [
+    "b124"
+   ]
+  },
+  {
+   "id": "1-000-pecas-de-ouro",
+   "nome": "1.000 Peças de Ouro",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b133"
+   ]
+  },
+  {
+   "id": "matar-o-escudeiro",
+   "nome": "Matar o Escudeiro",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": "Exige um Escudeiro em jogo, de qualquer jogador. Descarte-o.",
+   "copias": 1,
+   "imagens": [
+    "b155"
+   ]
+  },
+  {
+   "id": "subornar-o-mestre-com-comida",
+   "nome": "Subornar o Mestre com Comida",
+   "baralho": "tesouro",
+   "tipo": "suba_nivel",
+   "niveis": 1,
+   "efeito": null,
+   "copias": 1,
+   "imagens": [
+    "b158"
+   ]
+  }
+ ]
+}
