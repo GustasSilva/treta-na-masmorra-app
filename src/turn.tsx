@@ -39,7 +39,12 @@ export function TurnBox({ me, onFight }: { me?: string; onFight?: () => void }) 
   const back = state.players.filter((x) => x !== p && !alive(x))
   return (
     <section className="turn">
-      <h2 role="status">{me ? 'Sua vez' : `Vez de ${p.name}`}</h2>
+      <header>
+        <h2 role="status">{me ? 'Sua vez' : `Vez de ${p.name}`}</h2>
+        <button type="button" className="link" onClick={() => setDialog('fix')}>
+          Corrigir a vez
+        </button>
+      </header>
       {t.phase === 'inicio' && (
         <>
           {p.died === 'volta' && <p className="alert">{p.name} morreu e recomeça agora: compre 4 cartas de cada baralho e ponha em jogo o que quiser.</p>}
@@ -97,9 +102,6 @@ export function TurnBox({ me, onFight }: { me?: string; onFight?: () => void }) 
           </div>
         </>
       )}
-      <button type="button" className="link" onClick={() => setDialog('fix')}>
-        Corrigir a vez
-      </button>
       {dialog === 'fix' && <TurnDialog onClose={() => setDialog(null)} />}
       {dialog === 'curse' && <CurseFromDoor player={p} onClose={() => setDialog(null)} />}
       {dialog === 'monster' && (

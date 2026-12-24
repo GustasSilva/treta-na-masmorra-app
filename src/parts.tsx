@@ -28,11 +28,11 @@ export function MonsterArt({ art, name }: { art: string | null; name: string }) 
 export function Stairs() {
   const { state } = useTable()
   const steps = Array.from({ length: state.goal }, (_, i) => state.players.filter((p) => p.level === i + 1))
-  const columns = steps.map((here) => `${1 + 0.85 * (Math.min(Math.max(here.length, 1), 4) - 1)}fr`).join(' ')
+  const columns = steps.map((here) => `${1 + 0.85 * (Math.max(here.length, 1) - 1)}fr`).join(' ')
   return (
     <ol className="stairs" style={{ gridTemplateColumns: columns }} aria-label="Nível de cada jogador">
       {steps.map((here, i) => (
-        <li key={i} style={cssVars({ '--rise': i / (state.goal - 1), '--row': Math.min(Math.max(here.length, 1), 4) })}>
+        <li key={i} style={cssVars({ '--rise': i / (state.goal - 1), '--row': Math.max(here.length, 1) })}>
           <div className="standing">
             {here.map((p) => (
               <Standee key={p.id} player={p} named />

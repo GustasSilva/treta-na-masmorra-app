@@ -176,7 +176,7 @@ function Foe(props: { monster: Monster; combat: CombatState; rules: Auto[]; onBo
               {n}
             </p>
           ))}
-          {m.effect && <p>{m.effect}</p>}
+          {m.effect && <p className="rule">{m.effect}</p>}
           {printed?.bad && (
             <p>
               <strong>Coisa ruim:</strong> {printed.bad}

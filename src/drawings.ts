@@ -20,7 +20,7 @@ function placeholder(name: string) {
   const main = words.filter((w) => w.length > 2)
   const initials = (main.length ? main : words).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('')
   const lines = wrap(name).map((l, i) => `<text x='50' y='${80 + i * 14}' font-size='12.5' font-weight='600'>${safe(l)}</text>`)
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 100 120' font-family='Segoe UI, Roboto, sans-serif' text-anchor='middle' fill='#1c1030'><rect x='2' y='2' width='96' height='116' rx='9' fill='#fff' stroke='#7d4cc4' stroke-width='4'/><text x='50' y='56' font-size='44' font-weight='900' fill='#4f2391'>${initials}</text>${lines.join('')}</svg>`
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 100 120' font-family='Segoe UI, Roboto, sans-serif' text-anchor='middle' fill='#1a1613'><rect x='2' y='2' width='96' height='116' rx='9' fill='#fbf2d9' stroke='#c98f45' stroke-width='4'/><text x='50' y='56' font-size='44' font-weight='900' fill='#c74a12'>${initials}</text>${lines.join('')}</svg>`
   return `data:image/svg+xml,${encodeURIComponent(svg)}`
 }
 

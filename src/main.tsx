@@ -1,6 +1,6 @@
 import '@fontsource-variable/atkinson-hyperlegible-next'
-import '@fontsource/londrina-solid/400.css'
-import '@fontsource/londrina-solid/900.css'
+import '@fontsource-variable/grenze-gotisch'
+import '@fontsource/alegreya-sc/900.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
