@@ -1,12 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import type { Action } from '../shared/game.ts'
+import type { Action, GameState } from '../shared/game.ts'
 import type { ClientMessage, ServerMessage, StateMessage } from '../shared/protocol.ts'
 
 export type Result = { ok: boolean; createdId?: string }
 type Request = ClientMessage extends infer M ? (M extends ClientMessage ? Omit<M, 'reqId' | 'actor'> : never) : never
 
-export interface Table extends Omit<StateMessage, 'type' | 'ack'> {
+/** A última mudança feita na mesa e como ela estava antes. */
+export interface GameEvent {
+  n: number
+  action: Action
+  before: GameState
+}
+
+export interface Table extends Omit<StateMessage, 'type' | 'ack' | 'action'> {
   online: boolean
+  event: GameEvent | null
   act(action: Action): Promise<Result>
   undo(): Promise<void>
   newGame(goal: number, keepPlayers: boolean): Promise<Result>
@@ -17,7 +25,7 @@ export const useTable = () => useContext(TableContext)!
 
 /** Mantém a conexão com o notebook e a refaz sozinha quando o celular acorda. */
 export function useGame(code: string, actor: string) {
-  const [snap, setSnap] = useState<StateMessage | null>(null)
+  const [snap, setSnap] = useState<(StateMessage & { event: GameEvent | null }) | null>(null)
   const [online, setOnline] = useState(false)
   const [notice, setNotice] = useState<{ text: string; bad: boolean; n: number } | null>(null)
   const socket = useRef<WebSocket | null>(null)
@@ -54,7 +62,10 @@ export function useGame(code: string, actor: string) {
           say(m.message, true)
           settle(m.reqId, { ok: false })
         } else {
-          setSnap(m)
+          setSnap((old) => ({
+            ...m,
+            event: m.action && old ? { n: (old.event?.n ?? 0) + 1, action: m.action, before: old.state } : (old?.event ?? null),
+          }))
           if (m.ack) settle(m.ack.reqId, { ok: true, createdId: m.ack.createdId })
         }
       }
@@ -100,6 +111,7 @@ export function useGame(code: string, actor: string) {
     state: snap.state,
     history: snap.history,
     undoable: snap.undoable,
+    event: snap.event,
     online,
     act: (action) => request({ type: 'action', action }),
     async undo() {

@@ -107,11 +107,12 @@ export function createApp(store: Store, dist: string) {
         reqId = Number(m.reqId) || 0
         const actor = typeof m.actor === 'string' ? m.actor.trim().slice(0, 20) || 'Alguém' : 'Alguém'
         let createdId: string | undefined
+        const before = store.state
         if (m.type === 'action') createdId = store.act(m.action ?? {}, actor)
         else if (m.type === 'undo') store.undo(m.eventId)
         else if (m.type === 'new-game') store.newGame(m.goal, m.keepPlayers === true, actor)
         else throw new GameError('Mensagem desconhecida.')
-        const s = snapshot()
+        const s = { ...snapshot(), action: m.type === 'action' && store.state !== before ? m.action : undefined }
         // Quem pediu recebe a confirmação junto do estado, para a tela mudar uma vez só.
         for (const c of wss.clients) send(c, c === ws ? { ...s, ack: { reqId, createdId } } : s)
       } catch (e) {

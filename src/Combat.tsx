@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { type Card, findCard } from '../shared/cards.ts'
 import {
   type Bonus,
@@ -8,7 +8,6 @@ import {
   monsterLoot,
   monsterTotal,
   PARTY,
-  type Player,
   signed,
   strength,
   totals,
@@ -19,6 +18,7 @@ import { type Auto, autos, escapes, isUndead, notices, teamNotices, tieBreaker }
 import { CardDialog } from './cards.tsx'
 import { BonusDialog, EndCombatDialog, HelperDialog, MonsterEditor, MonsterPicker } from './dialogs.tsx'
 import { ExitDialog } from './exits.tsx'
+import { clash } from './motion.ts'
 import { cssVars, MonsterArt, Standee } from './parts.tsx'
 import { useTable } from './useGame.ts'
 
@@ -27,83 +27,155 @@ export function verdict(t: NonNullable<ReturnType<typeof totals>>) {
   return t.missing === 1 ? 'Falta 1 para vencer' : `Faltam ${t.missing} para vencer`
 }
 
-/** Quanto da tela é do grupo: a fronteira anda conforme a força, sem espremer dois monstros lado a lado. */
-function frontier(party: number, monsters: number, foes: number) {
+/** Até onde vai a luz da tocha: ela avança e recua conforme a força do grupo. */
+function frontier(party: number, monsters: number) {
   const share = Math.max(party, 0) / Math.max(Math.max(party, 0) + Math.max(monsters, 0), 1)
-  return Math.round(Math.min(foes > 1 ? 40 : 54, Math.max(38, share * 100)))
+  return Math.round(24 + share * 52)
 }
 
-export function Combat({ me }: { me?: string }) {
-  const { state, act } = useTable()
+/** `ending` mostra a última cena do combate que acabou, sem botões. */
+export function Combat({ me, ending }: { me?: string; ending?: 'win' | 'lose' }) {
+  const { state, event, act } = useTable()
   const [dialog, setDialog] = useState<{ bonus: string } | { edit: Monster } | { exit: Monster } | { swap: Monster } | 'monster' | 'helper' | 'end' | null>(null)
+  const arena = useRef<HTMLElement>(null)
+  const n = event?.n ?? 0
+  const seen = useRef(n)
+  useLayoutEffect(() => {
+    if (!event || seen.current === n || !arena.current) return
+    seen.current = n
+    clash(arena.current, event.before, state)
+  }, [event, n, state])
   const c = state.combat
   const t = totals(state)
   if (!c || !t) return null
   const fighter = state.players.find((p) => p.id === c.playerId)!
   const helper = state.players.find((p) => p.id === c.helperId)
+  const team = helper ? [fighter, helper] : [fighter]
   const close = () => setDialog(null)
   const rules = autos(state)
   const warrior = tieBreaker(state)
+  const alerts = teamNotices(state)
+  const many = c.monsters.length > 1
 
   return (
-    <section className="arena" style={cssVars({ '--split': `${frontier(t.party, t.monsters, c.monsters.length)}%` })} aria-label="Combate">
-      <div className="score">
-        <b aria-label={`Grupo: ${t.party}`}>{t.party}</b>
-        <div className="sign">
-          <strong role="status" className={t.winning ? 'win' : 'lose'}>
-            {verdict(t)}
-          </strong>
-          <button type="button" className="primary" onClick={() => setDialog('end')}>
-            {t.winning ? 'Encerrar combate' : 'Fugir ou encerrar'}
-          </button>
+    <section
+      ref={arena}
+      className={c.monsters.length > 2 ? 'arena crowd' : 'arena'}
+      style={cssVars({ '--split': `${frontier(t.party, t.monsters)}%` })}
+      data-foes={c.monsters.length}
+      data-ending={ending}
+      inert={!!ending}
+      aria-label="Combate"
+    >
+      <div className="floor" aria-hidden="true" />
+      <div className="score" data-winning={t.winning || undefined}>
+        <div className="clash">
+          <Force label="Grupo" value={t.party} />
+          <Force label="Monstros" value={t.monsters} />
+          <div className="sign" key={String(t.winning)}>
+            <strong role="status" className={ending ? undefined : t.winning ? 'win' : 'lose'}>
+              {ending ? (ending === 'win' ? 'Vitória!' : 'Pernas, para que te quero!') : verdict(t)}
+            </strong>
+          </div>
         </div>
-        <b aria-label={`Monstros: ${t.monsters}`}>{t.monsters}</b>
+        <button type="button" className="primary large" onClick={() => setDialog('end')}>
+          {t.winning ? 'Encerrar combate' : 'Fugir ou encerrar'}
+        </button>
       </div>
 
       <div className="party">
+        {alerts.length > 0 && (
+          <div className="news">
+            {alerts.map((a) => (
+              <p key={a} className="alert">
+                {a}
+              </p>
+            ))}
+          </div>
+        )}
         <ul className="fighters">
-          <Fighter player={fighter} />
-          {helper && <Fighter player={helper} />}
+          {team.map((p) => (
+            <li key={p.id}>
+              <Standee player={p} named />
+            </li>
+          ))}
         </ul>
-        {teamNotices(state).map((n) => (
-          <p key={n} className="alert">
-            {n}
-          </p>
-        ))}
-        <Bonuses list={c.bonuses.filter((b) => b.target === PARTY)} rules={rules.filter((r) => r.target === PARTY)} />
-        <div className="row">
-          <button type="button" className="primary" onClick={() => setDialog({ bonus: PARTY })}>
-            Bônus para o grupo
-          </button>
-          {!helper && me && me !== c.playerId && (
-            <button type="button" onClick={() => act({ type: 'combat.helper', playerId: me })}>
-              Ajudar {fighter.name}
+        <div className="deal">
+          <ul className="bonuses">
+            {helper ? (
+              team.map((p) => (
+                <li key={p.id} className="own" title={`Nível ${p.level}, equipamento ${signed(equipment(p))}`}>
+                  <b>{strength(p)}</b>
+                  <span>{p.name}</span>
+                  {p === helper && (
+                    <button type="button" className="drop" aria-label={`Dispensar a ajuda de ${p.name}`} onClick={() => act({ type: 'combat.helper', playerId: null })}>
+                      ×
+                    </button>
+                  )}
+                </li>
+              ))
+            ) : (
+              <>
+                <li className="own">
+                  <b>{fighter.level}</b>
+                  <span>nível</span>
+                </li>
+                {equipment(fighter) !== 0 && (
+                  <li className="own">
+                    <b>{signed(equipment(fighter))}</b>
+                    <span>equipamento</span>
+                  </li>
+                )}
+              </>
+            )}
+            {t.ties && t.diff <= 0 && (
+              <li className="auto">
+                <span>{warrior ? `${warrior.name} é Guerreiro: vence empate` : 'O grupo vence empate'}</span>
+                <button type="button" className="drop" aria-label="Ignorar a vitória no empate" onClick={() => act({ type: 'combat.ties', on: false })}>
+                  ×
+                </button>
+              </li>
+            )}
+            <Bonuses list={c.bonuses.filter((b) => b.target === PARTY)} rules={rules.filter((r) => r.target === PARTY)} />
+          </ul>
+          <div className="row">
+            <button type="button" className="primary" onClick={() => setDialog({ bonus: PARTY })}>
+              Bônus para o grupo
             </button>
-          )}
-          {!helper && (!me || me === c.playerId) && state.players.length > 1 && (
-            <button type="button" onClick={() => setDialog('helper')}>
-              Chamar ajuda
-            </button>
-          )}
-          {helper && (
-            <button type="button" className="link" onClick={() => act({ type: 'combat.helper', playerId: null })}>
-              Dispensar ajuda
-            </button>
-          )}
+            {!helper && me && me !== c.playerId && (
+              <button type="button" onClick={() => act({ type: 'combat.helper', playerId: me })}>
+                Ajudar {fighter.name}
+              </button>
+            )}
+            {!helper && (!me || me === c.playerId) && state.players.length > 1 && (
+              <button type="button" onClick={() => setDialog('helper')}>
+                Chamar ajuda
+              </button>
+            )}
+          </div>
         </div>
-        <label className="check">
-          <input type="checkbox" checked={t.ties} onChange={(e) => act({ type: 'combat.ties', on: e.target.checked })} />
-          <span>O grupo vence empates{warrior && t.ties && ` (${warrior.name} é Guerreiro)`}</span>
-        </label>
       </div>
 
       <div className="lair">
-        <ul className="foes" data-many={c.monsters.length > 1 || undefined}>
+        {c.out.length > 0 && (
+          <div className="news">
+            {c.out.map((g, i) => (
+              <p key={i} className="alert">
+                Fora do combate: {g.name}
+                {g.levels || g.treasures || g.each
+                  ? `. ${[g.levels && levelsText(g.levels), g.treasures + g.each && treasuresText(g.treasures + g.each)].filter(Boolean).join(' e ')} ${g.playerId === c.playerId ? 'quando os outros forem vencidos' : `para ${state.players.find((p) => p.id === g.playerId)?.name} no fim`}.`
+                  : ', sem deixar nada.'}
+              </p>
+            ))}
+          </div>
+        )}
+        <ul className="foes">
           {c.monsters.map((m) => (
             <Foe
               key={m.id}
               monster={m}
               combat={c}
+              many={many}
               rules={rules.filter((r) => r.target === m.id)}
               onBonus={() => setDialog({ bonus: m.id })}
               onEdit={() => setDialog({ edit: m })}
@@ -111,15 +183,7 @@ export function Combat({ me }: { me?: string }) {
             />
           ))}
         </ul>
-        {c.out.map((g, i) => (
-          <p key={i}>
-            Fora do combate: {g.name}
-            {g.levels || g.treasures || g.each
-              ? `. ${[g.levels && levelsText(g.levels), g.treasures + g.each && treasuresText(g.treasures + g.each)].filter(Boolean).join(' e ')} ${g.playerId === c.playerId ? 'quando os outros forem vencidos' : `para ${state.players.find((p) => p.id === g.playerId)?.name} no fim`}.`
-              : ', sem deixar nada.'}
-          </p>
-        ))}
-        <button type="button" onClick={() => setDialog('monster')}>
+        <button type="button" className="more" onClick={() => setDialog('monster')}>
           Mais um monstro
         </button>
       </div>
@@ -141,36 +205,51 @@ export function Combat({ me }: { me?: string }) {
   )
 }
 
-function Fighter({ player }: { player: Player }) {
+/** O total de um lado. Quando muda, um estouro de quadrinho mostra de quanto foi. */
+function Force({ label, value }: { label: string; value: number }) {
+  const [last, setLast] = useState({ value, delta: 0, n: 0 })
+  if (last.value !== value) setLast({ value, delta: value - last.value, n: last.n + 1 })
   return (
-    <li>
-      <Standee player={player} named />
-      <p>
-        <b>{strength(player)}</b> nível {player.level}, equipamento {signed(equipment(player))}
-      </p>
-    </li>
+    <div className="force">
+      <b key={`total ${value}`} aria-label={`${label}: ${value}`}>
+        {value}
+      </b>
+      {last.delta !== 0 && (
+        <i key={`mudou ${last.n}`} aria-hidden="true">
+          <span>{signed(last.delta)}</span>
+        </i>
+      )}
+    </div>
   )
 }
 
-function Foe(props: { monster: Monster; combat: CombatState; rules: Auto[]; onBonus: () => void; onEdit: () => void; onExit: () => void }) {
+function Foe(props: {
+  monster: Monster
+  combat: CombatState
+  many: boolean
+  rules: Auto[]
+  onBonus: () => void
+  onEdit: () => void
+  onExit: () => void
+}) {
   const { state } = useTable()
-  const { monster: m, combat } = props
-  const total = monsterTotal(state, m)
+  const { monster: m, combat, many } = props
   const printed = findCard(m.art)
   const { own, each } = monsterLoot(state, m)
   return (
-    <li className="foe">
-      <MonsterArt art={m.art} name={m.name} />
-      <div className="name">
-        <h3>{m.name}</h3>
-        <p>
-          <b>{total}</b> nível {m.level}, dá {levelsText(m.reward)} e {treasuresText(own || each).toLowerCase()}
-          {each > 0 && (own ? ` mais ${each} para cada pessoa da mesa` : ' para cada pessoa da mesa')}
-          {isUndead(combat, m) && ', morto-vivo'}
-        </p>
-      </div>
-      <div className="body">
-        <div className="effect">
+    <li className="foe" data-monster={m.id} style={cssVars({ '--big': 0.76 + Math.min(m.level, 20) * 0.012 })}>
+      <div className="scene">
+        <span className="standee">
+          <MonsterArt art={m.art} name={m.name} />
+          <span className="base" />
+          {many && (
+            <span className="gem">
+              <b aria-label={`Força de ${m.name}: ${monsterTotal(state, m)}`}>{monsterTotal(state, m)}</b>
+            </span>
+          )}
+        </span>
+        <div className="plate">
+          <h3>{m.name}</h3>
           {notices(state, m).map((n) => (
             <p key={n} className="alert">
               {n}
@@ -185,19 +264,34 @@ function Foe(props: { monster: Monster; combat: CombatState; rules: Auto[]; onBo
           <p>
             <strong>Fuga:</strong> {escapes(state, m)}
           </p>
+          <footer>
+            <p>
+              Dá {levelsText(m.reward)} e {treasuresText(own || each).toLowerCase()}
+              {each > 0 && (own ? ` mais ${each} para cada pessoa da mesa` : ' para cada pessoa da mesa')}
+              {isUndead(combat, m) && '. Morto-vivo'}
+            </p>
+            <span>
+              <button type="button" className="link" onClick={props.onEdit} aria-label={`Anotar efeito de ${m.name}`}>
+                {m.effect ? 'Editar' : 'Anotar'}
+              </button>
+              <button type="button" className="link" onClick={props.onExit} aria-label={`Tirar ${m.name} do combate`}>
+                Tirar
+              </button>
+            </span>
+          </footer>
         </div>
-        <Bonuses list={combat.bonuses.filter((b) => b.target === m.id)} rules={props.rules} />
-        <div className="row">
-          <button type="button" className="primary" onClick={props.onBonus} aria-label={`Bônus para ${m.name}`}>
-            Bônus
-          </button>
-          <button type="button" onClick={props.onEdit} aria-label={`Anotar efeito de ${m.name}`}>
-            {m.effect ? 'Editar' : 'Anotar'}
-          </button>
-          <button type="button" className="link" onClick={props.onExit} aria-label={`Tirar ${m.name} do combate`}>
-            Tirar
-          </button>
-        </div>
+      </div>
+      <div className="deal">
+        <ul className="bonuses">
+          <li className="own">
+            <b>{m.level}</b>
+            <span>nível</span>
+          </li>
+          <Bonuses list={combat.bonuses.filter((b) => b.target === m.id)} rules={props.rules} />
+        </ul>
+        <button type="button" className="primary" onClick={props.onBonus} aria-label={`Bônus para ${m.name}`}>
+          Bônus{!many && ' para o monstro'}
+        </button>
       </div>
     </li>
   )
@@ -207,9 +301,8 @@ function Foe(props: { monster: Monster; combat: CombatState; rules: Auto[]; onBo
 function Bonuses({ list, rules }: { list: Bonus[]; rules: Auto[] }) {
   const { act } = useTable()
   const [open, setOpen] = useState<Card | null>(null)
-  if (!list.length && !rules.length) return null
   return (
-    <ul className="bonuses">
+    <>
       {rules.map((r) => (
         <li key={r.id} className="auto">
           <b>{signed(r.value)}</b>
@@ -239,6 +332,6 @@ function Bonuses({ list, rules }: { list: Bonus[]; rules: Auto[] }) {
         </li>
       ))}
       {open && <CardDialog card={open} onClose={() => setOpen(null)} />}
-    </ul>
+    </>
   )
 }

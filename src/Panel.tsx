@@ -1,20 +1,25 @@
 import { useEffect, useState } from 'react'
-import { equipment, type Player, signed, strength } from '../shared/game.ts'
+import { equipment, type GameState, type Player, signed, strength } from '../shared/game.ts'
 import type { SessionInfo } from '../shared/protocol.ts'
 import { about, CatalogDialog, HandDialog } from './cards.tsx'
 import { Combat } from './Combat.tsx'
+import { ending, ENDING_MS } from './cues.ts'
 import { HistoryDialog, MonsterPicker, NewGameDialog, PlayerDialog } from './dialogs.tsx'
-import { cssVars, History, Modal, Notice, Stairs, Standee, Stepper, UndoButton } from './parts.tsx'
+import { Invite, InviteDialog, QrIcon } from './invite.tsx'
+import { still } from './motion.ts'
+import { cssVars, History, Notice, Stairs, Standee, Stepper, UndoButton } from './parts.tsx'
+import { useSound } from './sound.ts'
 import { TurnBox, TurnDialog } from './turn.tsx'
 import { TableContext, useGame, useTable } from './useGame.ts'
 
 export function Panel({ session }: { session: SessionInfo }) {
   const { table, notice } = useGame(session.code, 'Painel')
   useAwakeScreen()
+  const sound = useSound(table?.event ?? null, table?.state)
   if (!table) return null
   return (
     <TableContext value={table}>
-      <Board session={session} />
+      <Board session={session} sound={sound} />
       <Notice notice={notice} online={table.online} />
     </TableContext>
   )
@@ -48,11 +53,33 @@ function headline(players: Player[], goal: number) {
   return ahead.length > 2 ? `Empate na frente, no nível ${top}` : `${names} na frente, no nível ${top}`
 }
 
-function Board({ session }: { session: SessionInfo }) {
-  const { state } = useTable()
+/** Segura a última cena do combate na tela por um instante, antes de a escadaria voltar. */
+function useEnding() {
+  const { state, event } = useTable()
+  const [done, setDone] = useState(event?.n ?? 0)
+  const last = event && event.n !== done && !still() ? ending(event, state) : null
+  const n = last ? event!.n : 0
+  useEffect(() => {
+    if (!n) return
+    const t = setTimeout(() => setDone(n), ENDING_MS)
+    return () => clearTimeout(t)
+  }, [n])
+  return last && { outcome: last.outcome, state: event!.before }
+}
+
+/** Antes de a partida andar, o QR code fica na tela para o resto da mesa entrar. */
+const waiting = (s: GameState) => !s.combat && !s.turn && s.players.every((p) => p.level === 1)
+
+function Board({ session, sound }: { session: SessionInfo; sound: ReturnType<typeof useSound> }) {
+  const table = useTable()
+  const { state } = table
+  const last = useEnding()
   const [dialog, setDialog] = useState<'add' | 'fight' | 'turns' | 'invite' | 'new' | 'history' | 'cards' | { sheet: string } | { edit: Player } | null>(null)
   const close = () => setDialog(null)
   const empty = state.players.length === 0
+  const [ready, setReady] = useState(false)
+  if (ready && empty) setReady(false)
+  if (!ready && !empty && !waiting(state)) setReady(true)
   const won = state.players.some((p) => p.level >= state.goal)
   const sheet = dialog && typeof dialog === 'object' && 'sheet' in dialog ? state.players.find((p) => p.id === dialog.sheet) : null
 
@@ -70,22 +97,33 @@ function Board({ session }: { session: SessionInfo }) {
           <button type="button" onClick={() => setDialog('cards')}>
             Cartas
           </button>
-          {!empty && (
-            <button type="button" onClick={() => setDialog('invite')}>
-              Convidar
-            </button>
-          )}
+          <button type="button" onClick={() => setDialog('invite')}>
+            <QrIcon /> QR code
+          </button>
           <button type="button" onClick={() => setDialog('add')}>
             Adicionar jogador
           </button>
           <button type="button" onClick={() => setDialog('new')}>
             Nova partida
           </button>
+          <button
+            type="button"
+            className="sound"
+            aria-pressed={sound.audible}
+            title={sound.audible ? 'Desligar o som' : 'Ligar o som'}
+            onClick={sound.toggle}
+          >
+            <SoundIcon on={sound.audible} /> Som
+          </button>
         </nav>
       </header>
 
       {state.combat ? (
         <Combat />
+      ) : last ? (
+        <TableContext value={{ ...table, state: last.state }}>
+          <Combat ending={last.outcome} />
+        </TableContext>
       ) : (
         <main className="climb">
           {empty ? (
@@ -96,7 +134,8 @@ function Board({ session }: { session: SessionInfo }) {
                 <TurnBox />
               ) : (
                 <>
-                  <h2 role="status">{headline(state.players, state.goal)}</h2>
+                  <h2 role="status">{ready ? headline(state.players, state.goal) : 'Falta alguém?'}</h2>
+                  {!ready && <Invite session={session} small onOpen={() => setDialog('invite')} onHide={() => setReady(true)} />}
                   <div className="row">
                     <button type="button" className="primary large" onClick={() => setDialog('fight')}>
                       Começar combate
@@ -138,11 +177,7 @@ function Board({ session }: { session: SessionInfo }) {
       {dialog === 'turns' && <TurnDialog onClose={close} />}
       {dialog === 'new' && <NewGameDialog onClose={close} />}
       {dialog === 'history' && <HistoryDialog onClose={close} />}
-      {dialog === 'invite' && (
-        <Modal title="Entrar pelo celular" onClose={close}>
-          <Invite session={session} />
-        </Modal>
-      )}
+      {dialog === 'invite' && <InviteDialog session={session} onClose={close} />}
       {dialog === 'cards' && <CatalogDialog onClose={close} />}
       {sheet && <HandDialog player={sheet} onEdit={() => setDialog({ edit: sheet })} onClose={close} />}
       {dialog && typeof dialog === 'object' && 'edit' in dialog && <PlayerDialog player={dialog.edit} onClose={close} />}
@@ -187,30 +222,11 @@ function PlayerCard({ player: p, onOpen }: { player: Player; onOpen: () => void 
   )
 }
 
-function Invite({ session }: { session: SessionInfo }) {
-  const [pick, setPick] = useState(0)
-  const link = session.links[pick]
-  if (!link) return <p>O notebook está sem rede. Conecte-o ao mesmo Wi-Fi dos celulares e recarregue a página.</p>
+function SoundIcon({ on }: { on: boolean }) {
   return (
-    <div className="invite">
-      <img src={`data:image/svg+xml;utf8,${encodeURIComponent(link.qr)}`} alt={`QR code para ${link.url}`} />
-      <div>
-        <h2>Aponte a câmera do celular</h2>
-        <p>O celular precisa estar na mesma rede deste computador. Sem câmera, digite o endereço:</p>
-        <code>{link.url}</code>
-        {session.links.length > 1 && (
-          <label className="field">
-            Não abriu? Tente outra rede
-            <select value={pick} onChange={(e) => setPick(Number(e.target.value))}>
-              {session.links.map((l, i) => (
-                <option key={l.url} value={i}>
-                  {l.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-      </div>
-    </div>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" strokeLinejoin="round" />
+      <path d={on ? 'M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13' : 'M17 9l5 6M22 9l-5 6'} fill="none" strokeLinecap="round" />
+    </svg>
   )
 }

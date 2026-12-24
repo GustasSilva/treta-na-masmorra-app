@@ -4,6 +4,8 @@ Painel de apoio para Munchkin jogado com as cartas físicas. O notebook fica na 
 
 As 276 cartas do Munchkin e do Munchkin 2 estão no app, com seus atributos. Raça, classe, itens e maldições ficam na ficha de cada pessoa, e monstros e poções entram no combate. O app confere quem pode usar cada item, soma os bônus de raça, classe e sexo, inclusive os do monstro, e mostra o resto por escrito, para a mesa decidir. Na fuga, você diz quanto deu o dado e ele mostra o que a Coisa Ruim tira. Também resolve Maldições, venda de itens, roubos, poderes de classe e as cartas que tiram um monstro do combate, sempre com o que fica de Tesouro. Marcar os turnos é opcional: o app mostra de quem é a vez, o que dá para fazer agora e a Caridade no fim. Toda regra aplicada sozinha pode ser ignorada ou corrigida.
 
+O painel tem efeitos sonoros, que começam depois do primeiro clique na página e se desligam no botão Som.
+
 ## Como rodar
 
 Requer Node 24 ou mais novo.
@@ -39,6 +41,7 @@ npm run typecheck
 - `public/cards/`: desenhos das cartas, fora do repositório público
 - `server/`: HTTP, WebSocket e SQLite no mesmo processo
 - `src/`: painel do notebook (`Panel.tsx`) e tela do celular (`Phone.tsx`)
+- `src/cues.ts`, `src/sound.ts` e `src/motion.ts`: que som e que movimento cada jogada pede
 
 ## Aviso
 

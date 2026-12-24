@@ -20,6 +20,8 @@ export interface StateMessage {
   history: HistoryItem[]
   /** Último evento que ainda pode ser desfeito. */
   undoable: HistoryItem | null
+  /** O que acabou de mudar a mesa, para a tela reagir. Não vem ao conectar nem ao desfazer. */
+  action?: Action
   ack?: { reqId: number; createdId?: string }
 }
 

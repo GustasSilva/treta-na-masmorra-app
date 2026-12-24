@@ -52,11 +52,14 @@ test('uma mudança feita num celular chega a todos, e só quem pediu recebe a co
   assert.equal(theirs.ack, undefined)
   assert.equal(theirs.state.players[0]!.name, 'Ana')
   assert.equal(theirs.history[0]!.actor, 'Ana')
+  assert.equal(theirs.action!.type, 'player.add')
 
   // dois toques em desfazer ao mesmo tempo desfazem uma vez só
   const eventId = theirs.undoable!.id
   a.send({ type: 'undo', reqId: 8, actor: 'Ana', eventId })
-  assert.equal((await a.next()).state.players.length, 0)
+  const undone = await a.next()
+  assert.equal(undone.state.players.length, 0)
+  assert.equal(undone.action, undefined)
   b.send({ type: 'undo', reqId: 1, actor: 'Beto', eventId })
   await b.next()
   assert.match((await b.next()).message, /mudou antes|nada para desfazer/)

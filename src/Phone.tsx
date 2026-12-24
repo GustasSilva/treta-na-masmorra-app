@@ -3,6 +3,7 @@ import { equipment, flee, type Player, signed, strength, totals } from '../share
 import { about, CatalogDialog, Hand, HandDialog } from './cards.tsx'
 import { Combat, verdict } from './Combat.tsx'
 import { MonsterPicker, PlayerDialog } from './dialogs.tsx'
+import { PhoneInvite, QrIcon } from './invite.tsx'
 import type { Sex } from '../shared/rules.ts'
 import { FigureField, History, Notice, PlayerChoice, SexField, Standee, Stepper, TextField, UndoButton, useFreeLook } from './parts.tsx'
 import { TurnBox, TurnDialog } from './turn.tsx'
@@ -24,7 +25,7 @@ export function Phone({ code }: { code: string }) {
   }
   return (
     <TableContext value={table}>
-      {me ? <Sheet me={me} onLeave={() => choose(null)} /> : <WhoAreYou onChoose={choose} />}
+      {me ? <Sheet me={me} code={code} onLeave={() => choose(null)} /> : <WhoAreYou onChoose={choose} />}
       <Notice notice={notice} online={table.online} />
     </TableContext>
   )
@@ -61,10 +62,10 @@ function WhoAreYou({ onChoose }: { onChoose: (id: string) => void }) {
   )
 }
 
-function Sheet({ me, onLeave }: { me: Player; onLeave: () => void }) {
+function Sheet({ me, code, onLeave }: { me: Player; code: string; onLeave: () => void }) {
   const { state, history, act } = useTable()
   const [tab, setTab] = useState<'me' | 'combat' | 'table'>('me')
-  const [dialog, setDialog] = useState<'edit' | 'fight' | 'cards' | 'turns' | { sheet: string } | null>(null)
+  const [dialog, setDialog] = useState<'edit' | 'fight' | 'cards' | 'turns' | 'invite' | { sheet: string } | null>(null)
   const t = totals(state)
   const other = dialog && typeof dialog === 'object' ? state.players.find((p) => p.id === dialog.sheet) : null
   const go = (next: typeof tab) => {
@@ -182,6 +183,9 @@ function Sheet({ me, onLeave }: { me: Player; onLeave: () => void }) {
               {state.turn ? 'Corrigir a vez' : 'Marcar os turnos'}
             </button>
           )}
+          <button type="button" onClick={() => setDialog('invite')}>
+            <QrIcon /> Mostrar QR code para mais alguém
+          </button>
           <button type="button" onClick={onLeave}>
             Trocar de jogador neste celular
           </button>
@@ -203,6 +207,7 @@ function Sheet({ me, onLeave }: { me: Player; onLeave: () => void }) {
 
       {dialog === 'edit' && <PlayerDialog player={me} onClose={() => setDialog(null)} />}
       {dialog === 'cards' && <CatalogDialog onClose={() => setDialog(null)} />}
+      {dialog === 'invite' && <PhoneInvite code={code} onClose={() => setDialog(null)} />}
       {dialog === 'turns' && <TurnDialog onClose={() => setDialog(null)} />}
       {other && <HandDialog player={other} onClose={() => setDialog(null)} />}
       {dialog === 'fight' && (

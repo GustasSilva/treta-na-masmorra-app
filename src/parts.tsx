@@ -1,8 +1,9 @@
-import { type CSSProperties, type FormEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
+import { type CSSProperties, type FormEvent, type ReactNode, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { type Card, FIGURES } from '../shared/cards.ts'
 import { COLORS, type Player } from '../shared/game.ts'
 import type { Sex } from '../shared/rules.ts'
+import { climb, hop } from './motion.ts'
 import { useTable } from './useGame.ts'
 
 /** Texto sem acento nem maiúscula, para busca. */
@@ -26,16 +27,27 @@ export function MonsterArt({ art, name }: { art: string | null; name: string }) 
 
 /** A escadaria: um degrau por nível. Degrau com mais gente fica mais largo. */
 export function Stairs() {
-  const { state } = useTable()
+  const { state, event } = useTable()
+  const ref = useRef<HTMLOListElement>(null)
+  const n = event?.n
+  // Só uma mudança nova move as figuras. Desfazer e reabrir a página mostram direto o resultado.
+  useLayoutEffect(() => {
+    if (!event || !ref.current) return
+    climb(ref.current, event.before, state)
+    const turn = state.turn?.playerId
+    if (turn && turn !== event.before.turn?.playerId) hop(ref.current.querySelector(`[data-player="${turn}"] .standee`))
+  }, [n])
   const steps = Array.from({ length: state.goal }, (_, i) => state.players.filter((p) => p.level === i + 1))
   const columns = steps.map((here) => `${1 + 0.85 * (Math.max(here.length, 1) - 1)}fr`).join(' ')
   return (
-    <ol className="stairs" style={{ gridTemplateColumns: columns }} aria-label="Nível de cada jogador">
+    <ol ref={ref} className="stairs" style={{ gridTemplateColumns: columns }} aria-label="Nível de cada jogador">
       {steps.map((here, i) => (
         <li key={i} style={cssVars({ '--rise': i / (state.goal - 1), '--row': Math.max(here.length, 1) })}>
           <div className="standing">
             {here.map((p) => (
-              <Standee key={p.id} player={p} named />
+              <div key={p.id} data-player={p.id} data-turn={state.turn?.playerId === p.id || undefined}>
+                <Standee player={p} named />
+              </div>
             ))}
           </div>
           <div className="riser">{i + 1}</div>
@@ -90,7 +102,7 @@ export function Stepper(props: {
         −
       </button>
       <output>
-        <b>{format(shown)}</b>
+        <b key={shown}>{format(shown)}</b>
         <small>{label}</small>
       </output>
       <button type="button" onClick={() => tap(1)} disabled={shown >= max} aria-label={`Aumentar ${label.toLowerCase()}`}>
